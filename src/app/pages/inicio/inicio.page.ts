@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuController } from '@ionic/angular';
+import { Observable } from 'rxjs';
 import { ComponentsModule } from 'src/app/components/components-module';
+import { DataService } from 'src/app/services/data';
 
-
+// Define the Componente interface
 interface Componente {
   icon: string;
   name: string;
@@ -15,35 +17,13 @@ interface Componente {
   standalone: false,
 })
 export class InicioPage implements OnInit {
-  componentes: Componente[] = [
-    {
-      icon: 'american-football-outline',
-      name: 'Action Sheet',
-      redirectTo: '/action-sheet'
-    },
-    {
-      icon: 'logo-apple-appstore',
-      name: 'Alert',
-      redirectTo: '/alert'
-    },
-    {
-      icon: 'navigate-outline',
-      name: "Input",
-      redirectTo: "/input",
-    },
-    {
-      icon: 'beaker-outline',
-      name: "Avatar",
-      redirectTo: "/avatar",
-    }
+  componentes!: Observable<Componente[]>;
 
-
-
-  ];
-
-  constructor(private menuCtrl : MenuController) { }
+  constructor(private menuCtrl : MenuController,
+    private DataService: DataService ) { }
 
   ngOnInit() {
+    this.componentes = this.DataService.getMenuOpts();
   }
   mostrarMenu(){
     this.menuCtrl.open('first');

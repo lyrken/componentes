@@ -1,15 +1,20 @@
-import { Component, Input, input, OnInit } from '@angular/core';
+import { Component, Input, NgModule, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  standalone: false,
+  standalone:false,
 })
-export class HeaderComponent  implements OnInit {
-@Input() titulo: string='' 
-  constructor() { }
+export class HeaderComponent  implements OnInit{
+  @Input() titulo: string=' '
 
-  ngOnInit() {}
+
+  constructor(){}
+
+  ngOnInit(){
+
+  }
+
 
 }

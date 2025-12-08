@@ -9,38 +9,60 @@ import { AlertController } from '@ionic/angular';
 })
 export class AlertPage implements OnInit {
 
-  constructor(private alertCtrl: AlertController) { }
+  handlerMessage = '';
+  roleMessage = '';
 
-  ngOnInit() {
-  }
- async presentAlert() { 
-    const alert = await this.alertCtrl.create({ 
-      backdropDismiss: false, 
-      header: 'Alert', 
-      subHeader: 'Important message', 
-      message: 'This is an alert!', 
-      buttons: ['OK'] 
-    }); 
-    await alert.present(); 
-  } 
-  async presentAlertMultilpeButton() { 
-    const alert = await this.alertCtrl.create({ 
-      backdropDismiss: false, 
-      header: 'Alerta', 
-      subHeader: 'Mensajes importantes', 
-      message: 'Esto es una alerta!', 
-      buttons: [
-         { 
-          text: 'Aceptar!', 
-          handler: () => { 
-            console.log('Click en OK!') 
-          } 
-        }, 
-        'Cancelar', 
-        'Abrir modal',
-         'Eliminar'] 
-    }); 
-    await alert.present(); 
-  }; 
-  
+
+constructor(private alertCtrl: AlertController) { }
+ngOnInit() {
+}
+async presentAlert() {
+const alert = await this.alertCtrl.create({
+backdropDismiss: false,
+header: 'Alert',
+subHeader: 'Important message',
+message: 'This is an alert!',
+buttons: ['OK']
+});
+await alert.present();
+};
+
+async presentAlertMultilpeButton() {
+const alert = await this.alertCtrl.create({
+backdropDismiss: false,
+header: 'Alert',
+subHeader: 'Important message',
+message: 'This is an alert!',
+buttons: ['Cancel', 'Opne Modal', 'Delete']
+});
+await alert.present();
+};
+
+
+async presentAlertMultipeButtonAction(){
+  const alert = await this.alertCtrl.create({
+  backdropDismiss: false,
+  header: 'Alert',
+  subHeader: 'Important message',
+  message:'This is an alert',
+  buttons:[
+    {
+      text:'OK!',
+      handler:() => {
+        console.log('Click on OK!')
+      }
+    },
+    {
+      text: 'Cancelar',
+      role:'cancel',
+      cssClass:'rojo'
+    }
+
+   ]
+
+  });
+  await alert.present();
+
+};
+
 }

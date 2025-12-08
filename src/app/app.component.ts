@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Componente } from './interfaces/interfaces';
+import { DataService } from './services/data';
+
 
 @Component({
   selector: 'app-root',
@@ -7,5 +11,17 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+componentes!: Observable<Componente[]>;
+
+ ngOnInit() {
+    this.componentes = this.DataService.getMenuOpts();
+  }
+  constructor(private DataService: DataService) {
+
+  }
+
+  initializeApp() {
+    this.componentes = this.DataService.getMenuOpts();
+
+  }
 }
